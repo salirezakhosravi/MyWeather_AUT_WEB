@@ -2,6 +2,7 @@ const message = document.getElementById("my-message");
 const searchingButt = document.getElementById("searching-button");
 const cityInput = document.getElementById("city-input");
 const searchForm = document.getElementById("search-form");
+const citiesList = document.getElementById("List-of-cities");
 
 function showMessage(text){
     message.textContent = text;
@@ -21,9 +22,47 @@ async function searchCityWeather(cityName){
     return weatherData.results || [];
 }
 
+function showMessageWhenSelectCity(city){
+    citiesList.innerHTML = "";
+    peygham = "شهر انتخاب‌شده: " + city.name + " (" + city.latitude + ", " + city.longitude + ")";
+    showMessage(peygham);
+}
+
+function createButtonForCity(city){
+    const button = document.createElement("button");
+    let cityLabelOption = city.name;
+    if (city.admin1) {
+        cityLabelOption += `, ${city.admin1}`;
+    }
+    if (city.country) {
+        cityLabelOption += `, ${city.country}`;
+    }
+    button.textContent = cityLabelOption;
+    button.type = "button";
+    button.addEventListener("click", function () {showMessageWhenSelectCity(city)});
+    return button;
+}
+
+function showListof_cities(cities){
+    for (let city of cities){
+        let cityLabelOption = city.name;
+        if (city.admin1) {
+            cityLabelOption += `, ${city.admin1}`;
+        }
+        if (city.country) {
+            cityLabelOption += `, ${city.country}`;
+        }
+        const item_of_ul = document.createElement("li");
+        button = createButtonForCity(city);
+        item_of_ul.appendChild(button);
+        citiesList.appendChild(item_of_ul);
+    }
+}
+
 async function handleSearch(event){
     event.preventDefault();
     const cityName = cityInput.value;
+    citiesList.innerHTML = "";
 
     if (/^\s*$/.test(cityName)){
         showMessage("نام شهر را وارد کنید.");
@@ -38,8 +77,12 @@ async function handleSearch(event){
         if (cities.length === 0) {
             showMessage("شهری با نام مورد نظر شما یافت نشد !");
         }
+        else if (cities.length === 1) {
+            showMessageWhenSelectCity(cities[0]);
+        }
         else{
-            showMessage("تعداد شهر های یافت شده: "+cities.length);
+            showMessage("چندین شهر پیدا شد. لطفا یک شهر را انتخاب نمایید.");
+            showListof_cities(cities);
         }
     }
     catch (error) {
