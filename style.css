@@ -1,6 +1,63 @@
+body {
+  margin: 0;
+  padding: 16px;
+  font-family: Tahoma, sans-serif;
+  background-color: #eef2f7;
+  color: #1f2933;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+button, input {
+  font-family: Tahoma, sans-serif;
+  font-size: 16px;
+}
+
+button {
+  padding: 8px 14px;
+  color: #ffffff;
+  background-color: #2563eb;
+  border: none;
+  border-radius: 8px;
+}
+
+button[disabled] {
+  background-color: #94a3b8;
+}
+
+#search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#city-input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #aab4c0;
+  border-radius: 8px;
+}
+
+#List-of-cities {
+  list-style: none;
+  padding: 0;
+}
+
+#List-of-cities button {
+  display: block;
+  margin: 0 auto 8px auto;
+}
+
+
+
 #weather-info-ofCity {
   display: none;
   padding: 20px;
+  margin-bottom: 16px;
   border-radius: 16px;
   background-color: #bae6fd;
   color: #1f2933;
@@ -8,6 +65,8 @@
 
 #forecast-info-ofCity {
   display: none;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
 }
 
 #weather-info-ofCity.night {
@@ -29,4 +88,10 @@
   background-color: #ffffff;
   border-radius: 12px;
   font-size: 13px;
+}
+
+@media (max-width: 600px) {
+  #forecast-info-ofCity {
+    grid-template-columns: 1fr;
+  }
 }
