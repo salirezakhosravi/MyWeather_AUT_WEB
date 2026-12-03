@@ -6,6 +6,10 @@
   color: #1f2933;
 }
 
+#forecast-info-ofCity {
+  display: none;
+}
+
 #weather-info-ofCity.night {
   background-color: #1e293b;
   color: #f8fafc;
@@ -18,4 +22,11 @@
 .temperature {
   font-size: 40px;
   font-weight: bold;
+}
+
+.day-card {
+  padding: 8px 4px;
+  background-color: #ffffff;
+  border-radius: 12px;
+  font-size: 13px;
 }

@@ -4,6 +4,7 @@ const cityInput = document.getElementById("city-input");
 const searchForm = document.getElementById("search-form");
 const citiesList = document.getElementById("List-of-cities");
 const weatherInfoSection = document.getElementById("weather-info-ofCity");
+const forcastInfoSection = document.getElementById("forecast-info-ofCity");
 
 const WEATHER_TYPES = [
   [[0], "صاف", "☀️"],
@@ -104,15 +105,59 @@ function renderWeatherInfo(city, weatherInfo){
     weatherInfoSection.style.display = "block";
 }
 
+function renderForcastInfo(daily){
+    forcastInfoSection.innerHTML = "";
+
+    for (let i = 0; i < daily.time.length; i++){
+        let dayName = "امروز";
+        if (i >= 1){
+            dayName = new Date(daily.time[i] + "T12:00").toLocaleString("fa-IR", { weekday: "long" });
+        }
+
+        const weatherType = getWeatherType(daily.weather_code[i]);
+        const rainProbability = daily.precipitation_probability_max[i] + "%";
+
+        const dayCard = document.createElement("div");
+        dayCard.className = "day-card";
+
+        const dayTitle = document.createElement("h3");
+        dayTitle.textContent = dayName;
+
+        const weatherIcon = document.createElement("div");
+        weatherIcon.textContent = weatherType.icon;
+
+        const rainProb = document.createElement("p");
+        rainProb.textContent = "احتمال بارش: " + rainProbability;
+
+        const max_temp = document.createElement("p");
+        max_temp.innerHTML = "دمای بیشینه: " + '<span dir="ltr">' + Math.round(daily.temperature_2m_max[i]) + "°C</span>";
+
+        const min_temp = document.createElement("p");
+        min_temp.innerHTML = "دمای کمینه: " + '<span dir="ltr">' + Math.round(daily.temperature_2m_min[i]) + "°C</span>";
+
+        dayCard.appendChild(dayTitle);
+        dayCard.appendChild(weatherIcon);
+        dayCard.appendChild(max_temp);
+        dayCard.appendChild(min_temp);
+        dayCard.appendChild(rainProb);
+
+        forcastInfoSection.appendChild(dayCard);
+    }
+
+    forcastInfoSection.style.display = "grid";
+}
+
 async function showCardWhenSelectCity(city){
     citiesList.innerHTML = "";
     weatherInfoSection.style.display = "none";
+    forcastInfoSection.style.display = "none";
     searchingButt.disabled = true;
     showMessage("در حال دریافت اطلاعات هواشناسی...");
 
     try {
         const data = await fetchWeatherInfo(city);
         renderWeatherInfo(city, data.current);
+        renderForcastInfo(data.daily);
         showMessage("");
     }
     catch(error) {
@@ -151,6 +196,7 @@ async function handleSearch(event){
     const cityName = cityInput.value;
     citiesList.innerHTML = "";
     weatherInfoSection.style.display = "none";
+    forcastInfoSection.style.display = "none";
 
     if (/^\s*$/.test(cityName)){
         showMessage("نام شهر را وارد کنید.");
