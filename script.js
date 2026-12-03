@@ -151,11 +151,28 @@ async function showCardWhenSelectCity(city){
     citiesList.innerHTML = "";
     weatherInfoSection.style.display = "none";
     forcastInfoSection.style.display = "none";
+
+    const key = "weather_" + city.latitude + "_" + city.longitude;
+    const cachedData = JSON.parse(localStorage.getItem(key));
+    let age = 0;
+    if (cachedData) {
+        age = new Date() - new Date(cachedData.savedAt);
+    }
+    const minutes = Math.floor(age / 60000);
+
+    if (cachedData && age < 1800000) { // 30 minutes
+        renderWeatherInfo(city, cachedData.data.current);
+        renderForcastInfo(cachedData.data.daily);
+        showMessage("داده از حافظه‌ی موقت است و " + minutes + " دقیقه پیش گرفته شده است.");
+        return;
+    }
+
     searchingButt.disabled = true;
     showMessage("در حال دریافت اطلاعات هواشناسی...");
 
     try {
         const data = await fetchWeatherInfo(city);
+        localStorage.setItem(key, JSON.stringify({savedAt: new Date(), data: data}));
         renderWeatherInfo(city, data.current);
         renderForcastInfo(data.daily);
         showMessage("");
