@@ -52,18 +52,74 @@ function fetchWeatherInfo(city){
         "&daily=weather_code,temperature_2m_max,temperature_2m_min," +
         "precipitation_probability_max" +
         "&timezone=auto&forecast_days=7";
-    return getJson(url);
+    return getWeatherInfo_JSON(url);
 }
 
 function renderWeatherInfo(city, weatherInfo){
     const weatherType = getWeatherType(weatherInfo.weather_code);
+    const temperature = document.createElement("div");
+    temperature.className = "temperature";
+    const span = '<span dir="ltr">' + Math.round(weatherInfo.temperature_2m) + "°C</span>";
+    temperature.innerHTML = span;
+    weatherInfoSection.innerHTML = "";
+    let header_name = city.name;
+    if (city.country){
+        header_name += ", " + city.country;
+    }
+
+    const aparent_temperature = document.createElement("p");
+    aparent_temperature.innerHTML = "دمای احساسی: " + '<span dir="ltr">' + Math.round(weatherInfo.apparent_temperature) + "°C</span>";
+
+    const name_of_city = document.createElement("h2");
+    name_of_city.textContent = header_name;
+
+    const weather_icon = document.createElement("div");
+    weather_icon.className = "weather-icon";
+    weather_icon.textContent = weatherType.icon;
     
+    const weather_name = document.createElement("p");
+    weather_name.textContent = weatherType.text;
+    
+    const humidity = document.createElement("p");
+    humidity.textContent = "رطوبت: " + weatherInfo.relative_humidity_2m + "٪";
+
+    const wind_speed = document.createElement("p");
+    wind_speed.textContent = "سرعت باد: " + weatherInfo.wind_speed_10m + " کیلومتر بر ساعت";
+
+    weatherInfoSection.appendChild(name_of_city);
+    weatherInfoSection.appendChild(weather_icon);
+    weatherInfoSection.appendChild(weather_name);
+    weatherInfoSection.appendChild(temperature);
+    weatherInfoSection.appendChild(aparent_temperature);
+    weatherInfoSection.appendChild(humidity);
+    weatherInfoSection.appendChild(wind_speed);
+
+    if(weatherInfo.is_day === 0){
+        weatherInfoSection.className = "night";
+    }
+    else{
+        weatherInfoSection.className = "";
+    }
+
+    weatherInfoSection.style.display = "block";
 }
 
-function showMessageWhenSelectCity(city){
+async function showCardWhenSelectCity(city){
     citiesList.innerHTML = "";
-    peygham = "شهر انتخاب‌شده: " + city.name + " (" + city.latitude + ", " + city.longitude + ")";
-    showMessage(peygham);
+    weatherInfoSection.style.display = "none";
+    searchingButt.disabled = true;
+    showMessage("در حال دریافت اطلاعات هواشناسی...");
+
+    try {
+        const data = await fetchWeatherInfo(city);
+        renderWeatherInfo(city, data.current);
+        showMessage("");
+    }
+    catch(error) {
+        showMessage("خطا در دریافت اطلاعات هواشناسی !");
+    }
+
+    searchingButt.disabled = false;
 }
 
 function createButtonForCity(city){
@@ -77,21 +133,14 @@ function createButtonForCity(city){
     }
     button.textContent = cityLabelOption;
     button.type = "button";
-    button.addEventListener("click", function () {showMessageWhenSelectCity(city)});
+    button.addEventListener("click", function () {showCardWhenSelectCity(city)});
     return button;
 }
 
 function showListof_cities(cities){
     for (let city of cities){
-        let cityLabelOption = city.name;
-        if (city.admin1) {
-            cityLabelOption += `, ${city.admin1}`;
-        }
-        if (city.country) {
-            cityLabelOption += `, ${city.country}`;
-        }
         const item_of_ul = document.createElement("li");
-        button = createButtonForCity(city);
+        const button = createButtonForCity(city);
         item_of_ul.appendChild(button);
         citiesList.appendChild(item_of_ul);
     }
@@ -101,6 +150,7 @@ async function handleSearch(event){
     event.preventDefault();
     const cityName = cityInput.value;
     citiesList.innerHTML = "";
+    weatherInfoSection.style.display = "none";
 
     if (/^\s*$/.test(cityName)){
         showMessage("نام شهر را وارد کنید.");
@@ -113,10 +163,10 @@ async function handleSearch(event){
     try {
         const cities = await searchCityWeather(cityName);
         if (cities.length === 0) {
-            showMessage("شهری با نام مورد نظر شما یافت نشد !");
+            showMessage("شهری با این نام پیدا نشد");
         }
         else if (cities.length === 1) {
-            showMessageWhenSelectCity(cities[0]);
+            await showCardWhenSelectCity(cities[0]);
         }
         else{
             showMessage("چندین شهر پیدا شد. لطفا یک شهر را انتخاب نمایید.");

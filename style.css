@@ -1,0 +1,21 @@
+#weather-info-ofCity {
+  display: none;
+  padding: 20px;
+  border-radius: 16px;
+  background-color: #bae6fd;
+  color: #1f2933;
+}
+
+#weather-info-ofCity.night {
+  background-color: #1e293b;
+  color: #f8fafc;
+}
+
+.weather-icon {
+  font-size: 64px;
+}
+
+.temperature {
+  font-size: 40px;
+  font-weight: bold;
+}
