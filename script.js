@@ -48,13 +48,45 @@ async function getWeatherInfo_JSON(url){
     return response.json();
 }
 
+// Place types from the most important to the least important.
+const FEATURE_PRIORITY = ["PPLC", "PPLA", "PPLA2", "PPLA3", "PPLA4", "PPL"];
+
+// Return how important a place type is (smaller is better, unknown types are last).
+function getFeaturePriority(city){
+    const index = FEATURE_PRIORITY.indexOf(city.feature_code);
+    if (index === -1) {
+        return FEATURE_PRIORITY.length;
+    }
+    return index;
+}
+
+// Keep one result for each name + province + country, choosing the most important place type.
+function removeDuplicateCities(cities){
+    const uniqueCities = [];
+    for (let city of cities) {
+        let foundIndex = -1;
+        for (let i = 0; i < uniqueCities.length; i++) {
+            const other = uniqueCities[i];
+            if (other.name === city.name && other.admin1 === city.admin1 && other.country === city.country) {
+                foundIndex = i;
+            }
+        }
+        if (foundIndex === -1) {
+            uniqueCities.push(city);
+        } else if (getFeaturePriority(city) < getFeaturePriority(uniqueCities[foundIndex])) {
+            uniqueCities[foundIndex] = city;
+        }
+    }
+    return uniqueCities;
+}
+
 // Search for cities by name using the Open-Meteo Geocoding API.
 async function searchCityWeather(cityName){
     const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(cityName)}&count=5&language=fa`;
     const weatherData = await getWeatherInfo_JSON(url);
 
-    // Return the search results or an empty array if no results exist.
-    return weatherData.results || [];
+    // Return the search results without duplicates, or an empty array if no results exist.
+    return removeDuplicateCities(weatherData.results || []);
 }
 
 // Build the forecast API URL and request current weather and daily forecast data.
