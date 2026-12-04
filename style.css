@@ -68,11 +68,15 @@ button:hover {
   background-color: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius);
+  min-width: 0;
 }
 
 /* Allow the city input field to occupy the remaining available space in the form. */
 #city-input {
   flex: 1;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
   padding: 10px;
   border: 1px solid var(--border);
   border-radius: 10px;
