@@ -178,7 +178,14 @@ async function showCardWhenSelectCity(city){
         showMessage("");
     }
     catch(error) {
-        showMessage("خطا در دریافت اطلاعات هواشناسی !");
+        if (cachedData){
+            renderWeatherInfo(city, cachedData.data.current);
+            renderForcastInfo(cachedData.data.daily);
+            showMessage("ارتباط برقرار نشد. داده قدیمی از حافظه موقت از نمایش داده می شود.");
+        }
+        else {
+            showMessage("خطا در دریافت اطلاعات هواشناسی !");
+        }
     }
 
     searchingButt.disabled = false;
