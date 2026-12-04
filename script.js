@@ -135,7 +135,7 @@ function renderWeatherInfo(city, weatherInfo){
     
     // Create elements for humidity and wind speed.
     const humidity = document.createElement("p");
-    humidity.textContent = "رطوبت: " + weatherInfo.relative_humidity_2m + "٪";
+    humidity.textContent = "رطوبت: " + "%" + weatherInfo.relative_humidity_2m;
     const wind_speed = document.createElement("p");
     wind_speed.textContent = "سرعت باد: " + weatherInfo.wind_speed_10m + " کیلومتر بر ساعت";
 
@@ -173,7 +173,7 @@ function renderForcastInfo(daily){
         }
 
         const weatherType = getWeatherType(daily.weather_code[i]);
-        const rainProbability = daily.precipitation_probability_max[i] + "%";
+        const rainProbability =  "%" + daily.precipitation_probability_max[i];
 
         const dayCard = document.createElement("div");
         dayCard.className = "day-card";
