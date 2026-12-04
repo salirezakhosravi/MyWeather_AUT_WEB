@@ -5,6 +5,7 @@ const searchForm = document.getElementById("search-form");
 const citiesList = document.getElementById("List-of-cities");
 const weatherInfoSection = document.getElementById("weather-info-ofCity");
 const forcastInfoSection = document.getElementById("forecast-info-ofCity");
+const recentCitiesSection = document.getElementById("recentCities");
 
 const WEATHER_TYPES = [
   [[0], "صاف", "☀️"],
@@ -164,6 +165,7 @@ async function showCardWhenSelectCity(city){
         renderWeatherInfo(city, cachedData.data.current);
         renderForcastInfo(cachedData.data.daily);
         showMessage("داده از حافظه‌ی موقت است و " + minutes + " دقیقه پیش گرفته شده است.");
+        updateRecentCities(city);
         return;
     }
 
@@ -176,12 +178,14 @@ async function showCardWhenSelectCity(city){
         renderWeatherInfo(city, data.current);
         renderForcastInfo(data.daily);
         showMessage("");
+        updateRecentCities(city);
     }
     catch(error) {
         if (cachedData){
             renderWeatherInfo(city, cachedData.data.current);
             renderForcastInfo(cachedData.data.daily);
             showMessage("ارتباط برقرار نشد. داده قدیمی از حافظه موقت از نمایش داده می شود.");
+            updateRecentCities(city);
         }
         else {
             showMessage("خطا در دریافت اطلاعات هواشناسی !");
@@ -213,6 +217,36 @@ function showListof_cities(cities){
         item_of_ul.appendChild(button);
         citiesList.appendChild(item_of_ul);
     }
+}
+
+function addRecentCitiesToUI(){
+    recentCitiesBox.innerHTML = "";
+    let recentCities = JSON.parse(localStorage.getItem("recentCities"));
+    if (!recentCities) {
+        recentCities = [];
+    }
+    for (let recentCity of recentCities) {
+        const button = createButtonForCity(recentCity);
+        recentCitiesSection.appendChild(button);
+    }
+}
+
+function updateRecentCities(city){
+    let recentCities = JSON.parse(localStorage.getItem("recentCities"));
+    if (!recentCities) {
+        recentCities = [];
+    }
+    recentCities = recentCities.filter(function (c) {
+        return !(c.latitude === city.latitude && c.longitude === city.longitude);
+    })
+    recentCities.unshift(city);
+    if (recentCities.length > 5) {
+        recentCities.pop();
+    }
+
+    localStorage.setItem("recentCities", JSON.stringify(recentCities));
+
+    addRecentCitiesToUI();
 }
 
 async function handleSearch(event){
@@ -251,3 +285,4 @@ async function handleSearch(event){
 }
 
 searchForm.addEventListener("submit", handleSearch);
+addRecentCitiesToUI();

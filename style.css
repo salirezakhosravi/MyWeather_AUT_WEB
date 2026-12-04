@@ -52,7 +52,13 @@ button[disabled] {
   margin: 0 auto 8px auto;
 }
 
-
+#recentCities {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0;
+}
 
 #weather-info-ofCity {
   display: none;
