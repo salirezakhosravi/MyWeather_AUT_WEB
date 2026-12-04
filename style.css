@@ -1,3 +1,4 @@
+/* Define reusable color, font, and border-radius variables for the entire page. */
 :root {
   --page-bg: #eef3f9;
   --surface: #ffffff;
@@ -15,6 +16,7 @@
   --radius: 14px;
 }
 
+/* Set the main page layout, including its maximum width, spacing, font, and colors. */
 body {
   max-width: 900px;
   margin: 0 auto;
@@ -26,16 +28,19 @@ body {
   text-align: center;
 }
 
+/* Adjust the main heading's spacing and make its size responsive to the screen's width. */
 h1 {
   margin: 8px 0 20px 0;
   font-size: clamp(1.6rem, 5vw, 2.4rem);
 }
 
+/* Apply a consistent font family and font size to buttons and input fields. */
 button, input {
   font-family: var(--font);
   font-size: 16px;
 }
 
+/* Define the default appearance of buttons. */
 button {
   padding: 9px 16px;
   color: #ffffff;
@@ -44,14 +49,17 @@ button {
   border-radius: 10px;
 }
 
+/* Change the background color of disabled buttons to indicate their inactive state. */
 button[disabled] {
   background-color: var(--disabled);
 }
 
+/* Darken the button background when the user hovers over it. */
 button:hover {
   background-color: var(--primary-dark);
 }
 
+/* Arrange the search form elements horizontally using Flexbox. */
 #search-form {
   display: flex;
   align-items: center;
@@ -62,6 +70,7 @@ button:hover {
   border-radius: var(--radius);
 }
 
+/* Allow the city input field to occupy the remaining available space in the form. */
 #city-input {
   flex: 1;
   padding: 10px;
@@ -69,11 +78,13 @@ button:hover {
   border-radius: 10px;
 }
 
+/* Remove the default bullets and padding from the list of matching cities. */
 #List-of-cities {
   list-style: none;
   padding: 0;
 }
 
+/* Display each matching city button as a block and center it within the list item. */
 #List-of-cities button {
   display: block;
   margin: 0 auto 8px auto;
@@ -82,6 +93,7 @@ button:hover {
   border: 1px solid var(--primary);
 }
 
+/* Arrange recently searched city buttons in a centered, wrapping Flexbox layout. */
 #recentCities {
   display: flex;
   flex-wrap: wrap;
@@ -90,16 +102,19 @@ button:hover {
   margin: 14px 0 0 0;
 }
 
+/* Give recently searched city buttons a light appearance with a primary-colored border. */
 #recentCities button {
   color: var(--primary);
   background-color: var(--surface);
   border: 1px solid var(--primary);
 }
 
+/* Highlight matching-city and recent-city buttons when the user hovers over them. */
 #recentCities button:hover, #List-of-cities button:hover {
   background-color: var(--primary-light);
 }
 
+/* Style the current weather section and hide it until weather data is displayed. */
 #weather-info-ofCity {
   display: none;
   padding: 24px 16px;
@@ -109,41 +124,49 @@ button:hover {
   color: var(--text);
 }
 
+/* Hide the forecast section initially and define a seven-column CSS Grid layout. */
 #forecast-info-ofCity {
   display: none;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 8px;
 }
 
+/* Change the current weather section's colors when the selected city day's time is night. */
 #weather-info-ofCity.night {
   background-color: var(--night-bg);
   color: var(--night-text);
 }
 
+/* Adjust the spacing and font size of the city name inside the current weather section. */
 #weather-info-ofCity h2 {
   margin: 0 0 4px 0;
   font-size: 1.5rem;
 }
 
+/* Set consistent vertical spacing for paragraph in the current weather section. */
 #weather-info-ofCity p {
   margin: 6px 0;
 }
 
+/* Style the message area used for search results, loading messages, and errors. */
 #my-message {
   margin: 14px 0;
   color: var(--muted);
 }
 
+/* Set the size of the weather icon in the current weather section. */
 .weather-icon {
   font-size: 64px;
 }
 
+/* Emphasize the current temperature by increasing its size and font weight. */
 .temperature {
   margin: 4px 0 8px 0;
   font-size: 48px;
   font-weight: bold;
 }
 
+/* Define the appearance and spacing of each daily forecast card. */
 .day-card {
   padding: 12px 6px;
   font-size: 13px;
@@ -152,23 +175,28 @@ button:hover {
   border-radius: 12px;
 }
 
+/* Highlight the first forecast card to distinguish today's weather from the following days. */
 .day-card:first-child {
   border-color: var(--primary);
 }
 
+/* Adjust the spacing and font size of each daily forecast heading. */
 .day-card h3 {
   margin: 0 0 6px 0;
   font-size: 15px;
 }
 
+/* Increase the font size of weather icons inside forecast cards. */
 .day-card div {
   font-size: 28px;
 }
 
+/* Set consistent vertical spacing for paragraph inside forecast cards. */
 .day-card p {
   margin: 6px 0;
 }
 
+/* Change the forecast layout to a single column on screens lower than 600 pixels. */
 @media (max-width: 600px) {
   #forecast-info-ofCity {
     grid-template-columns: 1fr;
