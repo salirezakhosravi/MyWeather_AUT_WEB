@@ -220,7 +220,7 @@ function showListof_cities(cities){
 }
 
 function addRecentCitiesToUI(){
-    recentCitiesBox.innerHTML = "";
+    recentCitiesSection.innerHTML = "";
     let recentCities = JSON.parse(localStorage.getItem("recentCities"));
     if (!recentCities) {
         recentCities = [];
