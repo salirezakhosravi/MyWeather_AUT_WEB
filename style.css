@@ -1,45 +1,72 @@
-body {
-  margin: 0;
-  padding: 16px;
-  font-family: Tahoma, sans-serif;
-  background-color: #eef2f7;
-  color: #1f2933;
+:root {
+  --page-bg: #eef3f9;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --primary: #2563eb;
+  --primary-dark: #1d4ed8;
+  --primary-light: #e0ecff;
+  --border: #d5deea;
+  --disabled: #94a3b8;
+  --day-bg: #d6ecfb;
+  --night-bg: #1e2a44;
+  --night-text: #f1f5f9;
+  --font: Vazirmatn, Tahoma, sans-serif;
+  --radius: 14px;
 }
 
-main {
+body {
   max-width: 900px;
   margin: 0 auto;
+  padding: 20px 16px;
+  font-family: var(--font);
+  font-size: 16px;
+  background-color: var(--page-bg);
+  color: var(--text);
   text-align: center;
 }
 
+h1 {
+  margin: 8px 0 20px 0;
+  font-size: clamp(1.6rem, 5vw, 2.4rem);
+}
+
 button, input {
-  font-family: Tahoma, sans-serif;
+  font-family: var(--font);
   font-size: 16px;
 }
 
 button {
-  padding: 8px 14px;
+  padding: 9px 16px;
   color: #ffffff;
-  background-color: #2563eb;
+  background-color: var(--primary);
   border: none;
-  border-radius: 8px;
+  border-radius: 10px;
 }
 
 button[disabled] {
-  background-color: #94a3b8;
+  background-color: var(--disabled);
+}
+
+button:hover {
+  background-color: var(--primary-dark);
 }
 
 #search-form {
   display: flex;
   align-items: center;
   gap: 8px;
+  padding: 10px 12px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 #city-input {
   flex: 1;
   padding: 10px;
-  border: 1px solid #aab4c0;
-  border-radius: 8px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
 }
 
 #List-of-cities {
@@ -50,6 +77,9 @@ button[disabled] {
 #List-of-cities button {
   display: block;
   margin: 0 auto 8px auto;
+  color: var(--primary);
+  background-color: var(--surface);
+  border: 1px solid var(--primary);
 }
 
 #recentCities {
@@ -57,16 +87,26 @@ button[disabled] {
   flex-wrap: wrap;
   justify-content: center;
   gap: 8px;
-  margin: 12px 0;
+  margin: 14px 0 0 0;
+}
+
+#recentCities button {
+  color: var(--primary);
+  background-color: var(--surface);
+  border: 1px solid var(--primary);
+}
+
+#recentCities button:hover, #List-of-cities button:hover {
+  background-color: var(--primary-light);
 }
 
 #weather-info-ofCity {
   display: none;
-  padding: 20px;
+  padding: 24px 16px;
   margin-bottom: 16px;
-  border-radius: 16px;
-  background-color: #bae6fd;
-  color: #1f2933;
+  border-radius: var(--radius);
+  background-color: var(--day-bg);
+  color: var(--text);
 }
 
 #forecast-info-ofCity {
@@ -76,8 +116,22 @@ button[disabled] {
 }
 
 #weather-info-ofCity.night {
-  background-color: #1e293b;
-  color: #f8fafc;
+  background-color: var(--night-bg);
+  color: var(--night-text);
+}
+
+#weather-info-ofCity h2 {
+  margin: 0 0 4px 0;
+  font-size: 1.5rem;
+}
+
+#weather-info-ofCity p {
+  margin: 6px 0;
+}
+
+#my-message {
+  margin: 14px 0;
+  color: var(--muted);
 }
 
 .weather-icon {
@@ -85,15 +139,34 @@ button[disabled] {
 }
 
 .temperature {
-  font-size: 40px;
+  margin: 4px 0 8px 0;
+  font-size: 48px;
   font-weight: bold;
 }
 
 .day-card {
-  padding: 8px 4px;
-  background-color: #ffffff;
-  border-radius: 12px;
+  padding: 12px 6px;
   font-size: 13px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.day-card:first-child {
+  border-color: var(--primary);
+}
+
+.day-card h3 {
+  margin: 0 0 6px 0;
+  font-size: 15px;
+}
+
+.day-card div {
+  font-size: 28px;
+}
+
+.day-card p {
+  margin: 6px 0;
 }
 
 @media (max-width: 600px) {
