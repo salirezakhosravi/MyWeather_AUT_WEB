@@ -2,38 +2,64 @@
 <html lang="fa" dir="rtl">
 
 <head>
+    <!-- Define the character encoding and responsive viewport settings. -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Set the title displayed in the browser tab. -->
     <title>
         هوای شهر من
     </title>
+
+    <!-- Load the Vazirmatn font from Google Fonts. -->
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Connect the external CSS file for page styling. -->
     <link rel="stylesheet" href="style.css">
+
+    <!-- Load the JavaScript file. -->
     <script src="script.js" defer> </script>
 </head>
 
 <body>
+    <!-- Main container for all weather application content. -->
     <main>
+
+        <!-- Display the main heading of the application. -->
         <h1>
             هوای شهر من
         </h1>
+
+        <!-- Provide a form for searching a city. -->
         <form id="search-form">
             <label for="city-input">
                 نام شهر:
             </label>
             <input type="text" id="city-input" size="20">
+
+            <!-- a button to Submit the city. -->
             <button id="searching-button">
                 جستجو
             </button>
         </form>
+
+        <!-- Display buttons for recently searched cities. -->
         <div id="recentCities">
         </div>
+
+        <!-- Display search results, loading messages, and error messages. -->
         <p id="my-message">
         </p>
+
+        <!-- Display a list of matching cities when multiple results are found. -->
         <ul id="List-of-cities">
         </ul>
+
+        <!-- Display the current weather information of the selected city. -->
         <section id="weather-info-ofCity">
         </section>
+
+        <!-- Display the seven-day weather forecast of the selected city. -->
         <section id="forecast-info-ofCity">
         </section>
     </main>
